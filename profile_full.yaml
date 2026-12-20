@@ -26,7 +26,7 @@ profile:
 # resolved the IP via your external DNS profile.
 # ------------------------------------------------------------
 sniffer:
-  enable: true
+  enable: false
   parse-pure-ip: true
   override-destination: true
   sniff:
@@ -49,18 +49,34 @@ tun:
   stack: mixed
   auto-route: true
   auto-detect-interface: true
-  # dns-hijack:            # Intentionally disabled to avoid interfering with external DNS
-  #   - "any:53"
-  #   - "tcp://any:53"
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
   loopback-address:
     - 10.7.0.1
 
 # ------------------------------------------------------------
-# INTERNAL DNS DISABLED
-# Your external DNS profile (AdGuard / Control D) handles everything.
+# DNS INTERNAL ENABLED (managed by mihomo)
+# Uses Control D resolvers directly, bypassing Alibaba
 # ------------------------------------------------------------
 dns:
-  enable: false
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip   # Required for TUN; assign fake temporal IPs
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "+.push.apple.com"   # Avoids breaking APNs
+  default-nameserver:
+    - 76.76.2.0            # Control D (bootstrap DNS, replaces Alibaba)
+    - 76.76.10.0           # Control D alternativo
+  nameserver:
+    - https://freedns.controld.com/p2   # Control D DoH (filter p2)
+    # - tls://p2.freedns.controld.com   # Alternative DoT
+  proxy-server-nameserver:
+    - https://freedns.controld.com/p2
 
 # ------------------------------------------------------------
 # PROXY PROVIDER
