@@ -70,14 +70,14 @@ dns:
     - "*.arpa"
     - "+.push.apple.com"   # Avoids breaking APNs
   default-nameserver:
-    - 76.76.2.0            # Control D (bootstrap DNS, replaces Alibaba)
-    - 76.76.10.0           # Control D alternative
+    - 76.76.2.2            # Control D (bootstrap DNS, replaces Alibaba)
+    - 76.76.10.2           # Control D alternative
   nameserver:
-    - https://freedns.controld.com/p0   # Control D DoH (without filters)
-    # - tls://p0.freedns.controld.com   # Control D DoT alternative without filters
-    # - quic://p0.freedns.controld.com  # Control D DoQ alternative without filters
+    - https://freedns.controld.com/p2   # Control D DoH (without filters)
+    # - tls://p2.freedns.controld.com   # Control D DoT alternative without filters
+    # - quic://p2.freedns.controld.com  # Control D DoQ alternative without filters
   proxy-server-nameserver:
-    - https://freedns.controld.com/p0
+    - https://freedns.controld.com/p2
 
 # ------------------------------------------------------------
 # PROXY PROVIDER
