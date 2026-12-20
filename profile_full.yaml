@@ -71,12 +71,13 @@ dns:
     - "+.push.apple.com"   # Avoids breaking APNs
   default-nameserver:
     - 76.76.2.0            # Control D (bootstrap DNS, replaces Alibaba)
-    - 76.76.10.0           # Control D alternativo
+    - 76.76.10.0           # Control D alternative
   nameserver:
-    - https://freedns.controld.com/p2   # Control D DoH (filter p2)
-    # - tls://p2.freedns.controld.com   # Alternative DoT
+    - https://freedns.controld.com/p0   # Control D DoH (without filters)
+    # - tls://p0.freedns.controld.com   # Control D DoT alternative without filters
+    # - quic://p0.freedns.controld.com  # Control D DoQ alternative without filters
   proxy-server-nameserver:
-    - https://freedns.controld.com/p2
+    - https://freedns.controld.com/p0
 
 # ------------------------------------------------------------
 # PROXY PROVIDER
